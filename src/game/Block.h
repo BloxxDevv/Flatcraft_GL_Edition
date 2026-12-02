@@ -1,0 +1,16 @@
+#ifndef FLATCRAFT_BLOCK_H
+#define FLATCRAFT_BLOCK_H
+
+class Block
+{
+    int id;
+    int texture;
+    Block(int id, int texture);
+public:
+    static Block GRASS;
+    static Block STONE;
+
+    void render(float x, float y);
+};
+
+#endif

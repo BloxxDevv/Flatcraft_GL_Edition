@@ -18,8 +18,18 @@ FetchContent_Declare(
         GIT_TAG 3.4
 )
 
+FetchContent_Declare(
+        glm
+        GIT_REPOSITORY https://github.com/g-truc/glm.git
+        GIT_TAG 1.0.3
+)
+
 FetchContent_MakeAvailable(
         glfw
+)
+
+FetchContent_MakeAvailable(
+        glm
 )
 
 find_package(OpenGL REQUIRED)
@@ -50,11 +60,13 @@ add_executable(Flatcraft
         src/engine/files/png/BitReader.h
         src/engine/files/png/PngFilterHandler.cpp
         src/engine/files/png/PngFilterHandler.h
+        src/game/Block.cpp
+        src/game/Block.h
 )
 
 target_include_directories(Flatcraft PRIVATE ${CMAKE_SOURCE_DIR})
 
-target_link_libraries(Flatcraft PRIVATE glfw OpenGL::GL)
+target_link_libraries(Flatcraft PRIVATE glfw OpenGL::GL glm::glm)
 
 add_custom_target(copy_assets ALL
         COMMAND ${CMAKE_COMMAND} -E copy_directory

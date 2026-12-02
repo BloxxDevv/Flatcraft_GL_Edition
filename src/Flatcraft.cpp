@@ -3,21 +3,31 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
+#include <glm/mat4x4.hpp>
+
 #include "engine/files/FileReader.h"
 #include "engine/files/png/Inflater.h"
 #include "engine/render/Shaders.h"
 #include "engine/render/Tessellator.h"
 #include "engine/render/Textures.h"
+#include "game/Block.h"
+#include "glm/fwd.hpp"
+#include "glm/ext/matrix_clip_space.hpp"
+#include "glm/gtc/type_ptr.hpp"
 #include "util/Util.h"
 
-static constexpr int WINDOW_WIDTH = 800;
-static constexpr int WINDOW_HEIGHT = 600;
+static float WINDOW_WIDTH = 800.0F;
+static float WINDOW_HEIGHT = 600.0F;
+
+static float GAME_SCALE = 40;
 
 static GLFWwindow* window;
 
 static void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
     glViewport(0, 0, width, height);
+    WINDOW_WIDTH = width;
+    WINDOW_HEIGHT = height;
 }
 
 static bool init()
@@ -71,28 +81,37 @@ static void handleInput(GLFWwindow* window)
     }
 }
 
+static void setupCamera()
+{
+    auto model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3((WINDOW_WIDTH-GAME_SCALE)/2, (WINDOW_HEIGHT-GAME_SCALE)/3, 0.0F));
+    model = glm::scale(model, glm::vec3(GAME_SCALE, GAME_SCALE, GAME_SCALE));
+    model = glm::translate(model, glm::vec3(0.0F, 0.0F, 0.0F));
+
+    glm::mat4 proj = glm::ortho(0.0F, WINDOW_WIDTH, 0.0F, WINDOW_HEIGHT, -100.0F, 100.0F);;
+
+    glm::mat4 trans = proj * model;
+
+    int transformLoc = glGetUniformLocation(Shaders::getProgram(), "transform");
+    glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(trans));
+}
+
 static void render()
 {
+    setupCamera();
+
     glClear(GL_COLOR_BUFFER_BIT);
 
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-    int id = Textures::loadTexture("assets/textures/wood.png");
+    int id = Textures::loadTexture("assets/textures/blocks.png");
     glBindTexture(GL_TEXTURE_2D, id);
 
     Tessellator::getInstance().init();
 
-    Tessellator::getInstance().tex(0.0F, 1.0F);
-    Tessellator::getInstance().vertex(-0.5F, -0.5F, 0.0F);
-    Tessellator::getInstance().tex(0.0F, 0.0F);
-    Tessellator::getInstance().vertex(-0.5F, 0.5F, 0.0F);
-    Tessellator::getInstance().tex(1.0F, 0.0F);
-    Tessellator::getInstance().vertex(0.5F, 0.5F, 0.0F);
-    Tessellator::getInstance().tex(1.0F, 1.0F);
-    Tessellator::getInstance().vertex(0.5F, -0.5F, 0.0F);
-
-    Tessellator::getInstance().append({0, 1, 2, 3, 0, 2});
+    Block::GRASS.render(0, 0);
+    Block::STONE.render(0, -1);
 
     Tessellator::getInstance().flush();
 

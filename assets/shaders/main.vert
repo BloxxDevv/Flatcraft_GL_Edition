@@ -7,9 +7,11 @@ layout(location = 2) in vec2 tex;
 out vec3 outCol;
 out vec2 outTex;
 
+uniform mat4 transform;
+
 void main()
 {
-    gl_Position = vec4(pos.x, pos.y, pos.z, 1.0F);
+    gl_Position = transform * vec4(pos.x, pos.y, pos.z, 1.0F);
     outCol = col;
     outTex = tex;
 }
