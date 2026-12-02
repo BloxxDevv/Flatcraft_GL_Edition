@@ -60,8 +60,21 @@ add_executable(Flatcraft
         src/engine/files/png/BitReader.h
         src/engine/files/png/PngFilterHandler.cpp
         src/engine/files/png/PngFilterHandler.h
-        src/game/Block.cpp
-        src/game/Block.h
+        src/game/blocks/Block.cpp
+        src/game/blocks/Block.h
+        src/game/world/World.cpp
+        src/game/world/World.h
+        src/game/world/worldgen/Worldgen.cpp
+        src/game/world/worldgen/Worldgen.h
+        src/game/world/Chunk.cpp
+        src/game/world/Chunk.h
+        src/game/world/WorldRenderer.cpp
+        src/game/world/WorldRenderer.h
+        src/game/player/Player.cpp
+        src/game/player/Player.h
+        src/game/player/InputHandler.cpp
+        src/game/player/InputHandler.h
+        src/game/player/Keys.h
 )
 
 target_include_directories(Flatcraft PRIVATE ${CMAKE_SOURCE_DIR})

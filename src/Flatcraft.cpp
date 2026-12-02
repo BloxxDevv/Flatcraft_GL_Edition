@@ -10,7 +10,11 @@
 #include "engine/render/Shaders.h"
 #include "engine/render/Tessellator.h"
 #include "engine/render/Textures.h"
-#include "game/Block.h"
+#include "game/player/Player.h"
+#include "game/blocks/Block.h"
+#include "game/player/Keys.h"
+#include "game/world/World.h"
+#include "game/world/WorldRenderer.h"
 #include "glm/fwd.hpp"
 #include "glm/ext/matrix_clip_space.hpp"
 #include "glm/gtc/type_ptr.hpp"
@@ -22,6 +26,9 @@ static float WINDOW_HEIGHT = 600.0F;
 static float GAME_SCALE = 40;
 
 static GLFWwindow* window;
+static World* world = nullptr;
+static WorldRenderer* worldRenderer = nullptr;
+static Player* player = nullptr;
 
 static void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
@@ -73,6 +80,15 @@ static bool init()
     return true;
 }
 
+static void initGame()
+{
+    Logger::info("Initializing Game");
+
+    world = new World(128, 64);
+    worldRenderer = new WorldRenderer(world);
+    player = new Player(32.5F, 33.0F);
+}
+
 static void handleInput(GLFWwindow* window)
 {
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
@@ -86,7 +102,7 @@ static void setupCamera()
     auto model = glm::mat4(1.0f);
     model = glm::translate(model, glm::vec3((WINDOW_WIDTH-GAME_SCALE)/2, (WINDOW_HEIGHT-GAME_SCALE)/3, 0.0F));
     model = glm::scale(model, glm::vec3(GAME_SCALE, GAME_SCALE, GAME_SCALE));
-    model = glm::translate(model, glm::vec3(0.0F, 0.0F, 0.0F));
+    model = glm::translate(model, glm::vec3(-player->x, -player->y, 0.0F));
 
     glm::mat4 proj = glm::ortho(0.0F, WINDOW_WIDTH, 0.0F, WINDOW_HEIGHT, -100.0F, 100.0F);;
 
@@ -94,6 +110,16 @@ static void setupCamera()
 
     int transformLoc = glGetUniformLocation(Shaders::getProgram(), "transform");
     glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(trans));
+}
+
+static void tick()
+{
+    player->inputHandler.setKey(Keys::KEY_W, glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS);
+    player->inputHandler.setKey(Keys::KEY_A, glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS);
+    player->inputHandler.setKey(Keys::KEY_S, glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS);
+    player->inputHandler.setKey(Keys::KEY_D, glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS);
+
+    player->tick();
 }
 
 static void render()
@@ -108,12 +134,7 @@ static void render()
     int id = Textures::loadTexture("assets/textures/blocks.png");
     glBindTexture(GL_TEXTURE_2D, id);
 
-    Tessellator::getInstance().init();
-
-    Block::GRASS.render(0, 0);
-    Block::STONE.render(0, -1);
-
-    Tessellator::getInstance().flush();
+    worldRenderer->render();
 
     glDisable(GL_BLEND);
 }
@@ -128,12 +149,14 @@ int main()
 {
     if (init())
     {
-        Logger::info("Initialized Flatcraft");
+
+        initGame();
 
         while (!glfwWindowShouldClose(window))
         {
             handleInput(window);
 
+            tick();
             render();
 
             glfwSwapBuffers(window);

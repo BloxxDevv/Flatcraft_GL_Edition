@@ -1,5 +1,6 @@
 #ifndef FLATCRAFT_BLOCK_H
 #define FLATCRAFT_BLOCK_H
+#include <vector>
 
 class Block
 {
@@ -7,10 +8,14 @@ class Block
     int texture;
     Block(int id, int texture);
 public:
+    static std::vector<Block*> blocks;
+
     static Block GRASS;
     static Block STONE;
 
-    void render(float x, float y);
+    void render(float x, float y) const;
+
+    int getId() const;
 };
 
 #endif
