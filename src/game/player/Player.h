@@ -8,7 +8,7 @@
 class Player
 {
 private:
-    const float w = 0.75F;
+    const float w = 0.375F;
     const float h = 1.75F;
 
     const World* world = nullptr;
@@ -18,6 +18,8 @@ private:
     bool isFreecam = false;
 
     bool onGround;
+
+    bool flipTexture = false;
 
     void updateAABB();
     void move(float xa, float ya);

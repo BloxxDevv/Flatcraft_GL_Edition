@@ -121,6 +121,7 @@ static void tick()
     player->inputHandler.setKey(Keys::KEY_S, glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS);
     player->inputHandler.setKey(Keys::KEY_D, glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS);
     player->inputHandler.setKey(Keys::KEY_SPACE, glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS);
+    player->inputHandler.setKey(Keys::KEY_CTRL, glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS);
     player->inputHandler.setKey(Keys::KEY_F, glfwGetKey(window, GLFW_KEY_F) == GLFW_PRESS, false, [](){player->toggleFreecam();});
 
     player->tick();
@@ -134,9 +135,6 @@ static void render()
 
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
-    int id = Textures::loadTexture("assets/textures/blocks.png");
-    glBindTexture(GL_TEXTURE_2D, id);
 
     worldRenderer->render();
     player->render();

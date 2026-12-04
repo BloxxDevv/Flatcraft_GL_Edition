@@ -1,6 +1,9 @@
 #include "WorldRenderer.h"
 
+#include <glad/glad.h>
+
 #include "src/engine/render/Tessellator.h"
+#include "src/engine/render/Textures.h"
 #include "src/game/blocks/Block.h"
 
 WorldRenderer::WorldRenderer(World* world)
@@ -10,6 +13,9 @@ WorldRenderer::WorldRenderer(World* world)
 
 void WorldRenderer::render() const
 {
+    const int id = Textures::loadTexture("assets/textures/blocks.png");
+    glBindTexture(GL_TEXTURE_2D, id);
+
     Tessellator::getInstance().init();
     for (int x = 0; x < world->width; x++)
     {

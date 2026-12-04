@@ -8,9 +8,10 @@
 #include "Keys.h"
 #include "glm/detail/_noise.hpp"
 #include "src/engine/render/Tessellator.h"
+#include "src/engine/render/Textures.h"
 #include "src/game/world/World.h"
 
-constexpr float SPEED = 0.02F;
+static float PLAYER_SPEED = 0.02F;
 constexpr float JUMP_HEIGHT = 1.1F;
 
 Player::Player(const World* world, const float x, const float y):
@@ -89,13 +90,21 @@ void Player::tick()
         y += yd * 0.05F;
         return;
     }
+    if (inputHandler.keys[Keys::KEY_CTRL])
+    {
+        PLAYER_SPEED = 0.034F;
+    }else
+    {
+        PLAYER_SPEED = 0.02F;
+    }
+
     if (inputHandler.keys[Keys::KEY_D])
     {
-        xd+=SPEED;
+        xd+=PLAYER_SPEED;
     }
     if (inputHandler.keys[Keys::KEY_A])
     {
-        xd-=SPEED;
+        xd-=PLAYER_SPEED;
     }
     if (inputHandler.keys[Keys::KEY_SPACE] && onGround)
     {
@@ -123,17 +132,41 @@ void Player::tick()
             yd = -5.0F;
         }
     }
+
+    if (xd > 0) flipTexture = true;
+    if (xd < 0) flipTexture = false;
 }
 
 void Player::render() const
 {
+    const int id = Textures::loadTexture("assets/textures/player_raw.png");
+    glBindTexture(GL_TEXTURE_2D, id);
+
     Tessellator::getInstance().init();
 
     Tessellator::getInstance().color(1.0F, 1.0F, 1.0F);
-    Tessellator::getInstance().vertex(aabb.x0, aabb.y0, 0.0F);
-    Tessellator::getInstance().vertex(aabb.x0, aabb.y1, 0.0F);
-    Tessellator::getInstance().vertex(aabb.x1, aabb.y0, 0.0F);
-    Tessellator::getInstance().vertex(aabb.x1, aabb.y1, 0.0F);
+
+    if (!flipTexture)
+    {
+        Tessellator::getInstance().tex(0.0F, 1.0F);
+        Tessellator::getInstance().vertex(aabb.x0, aabb.y0, 0.0F);
+        Tessellator::getInstance().tex(0.0F, 0.0F);
+        Tessellator::getInstance().vertex(aabb.x0, aabb.y1, 0.0F);
+        Tessellator::getInstance().tex(1.0F, 1.0F);
+        Tessellator::getInstance().vertex(aabb.x1, aabb.y0, 0.0F);
+        Tessellator::getInstance().tex(1.0F, 0.0F);
+        Tessellator::getInstance().vertex(aabb.x1, aabb.y1, 0.0F);
+    }else
+    {
+        Tessellator::getInstance().tex(1.0F, 1.0F);
+        Tessellator::getInstance().vertex(aabb.x0, aabb.y0, 0.0F);
+        Tessellator::getInstance().tex(1.0F, 0.0F);
+        Tessellator::getInstance().vertex(aabb.x0, aabb.y1, 0.0F);
+        Tessellator::getInstance().tex(0.0F, 1.0F);
+        Tessellator::getInstance().vertex(aabb.x1, aabb.y0, 0.0F);
+        Tessellator::getInstance().tex(0.0F, 0.0F);
+        Tessellator::getInstance().vertex(aabb.x1, aabb.y1, 0.0F);
+    }
 
     Tessellator::getInstance().append({1, 0, 2, 1, 2, 3});
 
