@@ -1,10 +1,24 @@
 #ifndef FLATCRAFT_PLAYER_H
 #define FLATCRAFT_PLAYER_H
 #include "InputHandler.h"
+#include "src/game/phys/AABB.h"
+#include "src/game/world/World.h"
 
 
 class Player
 {
+private:
+    const float w = 0.75F;
+    const float h = 1.75F;
+
+    const World* world = nullptr;
+
+    AABB aabb;
+
+    bool isFreecam = false;
+
+    void updateAABB();
+    void move(float xa, float ya);
 public:
     float x;
     float y;
@@ -14,9 +28,11 @@ public:
 
     InputHandler inputHandler;
 
-    Player(float x, float y);
+    Player(const World* world, float x, float y);
 
     void tick();
+    void render() const;
+    void toggleFreecam();
 };
 
 

@@ -75,6 +75,8 @@ add_executable(Flatcraft
         src/game/player/InputHandler.cpp
         src/game/player/InputHandler.h
         src/game/player/Keys.h
+        src/game/phys/AABB.cpp
+        src/game/phys/AABB.h
 )
 
 target_include_directories(Flatcraft PRIVATE ${CMAKE_SOURCE_DIR})

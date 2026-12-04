@@ -2,6 +2,8 @@
 #define FLATCRAFT_BLOCK_H
 #include <vector>
 
+#include "src/game/phys/AABB.h"
+
 class Block
 {
     int id;
@@ -16,6 +18,7 @@ public:
     void render(float x, float y) const;
 
     int getId() const;
+    AABB getAABB(float x, float y) ;
 };
 
 #endif

@@ -1,6 +1,19 @@
 #include "InputHandler.h"
 
-void InputHandler::setKey(int key, bool value)
+#include <functional>
+
+void InputHandler::setKey(int key, bool value, bool repeat, const std::function<void()>& callback)
 {
-    keys[key] = value;
+    if (repeat)
+    {
+        keys[key] = value;
+        return;
+    }
+
+    if (!toggled[key] && value)
+    {
+        callback();
+    }
+
+    toggled[key] = value;
 }

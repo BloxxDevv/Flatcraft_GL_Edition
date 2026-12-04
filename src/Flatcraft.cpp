@@ -86,7 +86,7 @@ static void initGame()
 
     world = new World(128, 64);
     worldRenderer = new WorldRenderer(world);
-    player = new Player(32.5F, 33.0F);
+    player = new Player(world, 32.5F, 33.0F);
 }
 
 static void handleInput(GLFWwindow* window)
@@ -118,6 +118,7 @@ static void tick()
     player->inputHandler.setKey(Keys::KEY_A, glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS);
     player->inputHandler.setKey(Keys::KEY_S, glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS);
     player->inputHandler.setKey(Keys::KEY_D, glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS);
+    player->inputHandler.setKey(Keys::KEY_F, glfwGetKey(window, GLFW_KEY_F) == GLFW_PRESS, false, [](){player->toggleFreecam();});
 
     player->tick();
 }
@@ -135,6 +136,7 @@ static void render()
     glBindTexture(GL_TEXTURE_2D, id);
 
     worldRenderer->render();
+    player->render();
 
     glDisable(GL_BLEND);
 }

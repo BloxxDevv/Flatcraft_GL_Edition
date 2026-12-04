@@ -1,6 +1,7 @@
 #include "Block.h"
 
 #include "src/engine/render/Tessellator.h"
+#include "src/game/phys/AABB.h"
 
 std::vector<Block*> Block::blocks;
 
@@ -46,4 +47,9 @@ void Block::render(const float x, const float y) const
 int Block::getId() const
 {
     return this->id;
+}
+
+AABB Block::getAABB(const float x, const float y)
+{
+    return AABB(x, y, x+1.0F, y+1.0F);
 }
