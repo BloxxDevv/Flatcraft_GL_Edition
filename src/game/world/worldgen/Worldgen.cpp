@@ -22,5 +22,12 @@ namespace WorldGen
                 }
             }
         }
+
+        blocks[33 * width + 20] = Block::STONE.getId();
+        blocks[33 * width + 18] = Block::STONE.getId();
+        blocks[33 * width + 15] = Block::STONE.getId();
+        blocks[33 * width + 11] = Block::STONE.getId();
+        blocks[33 * width + 6] = Block::STONE.getId();
+        blocks[34 * width + 4] = Block::STONE.getId();
     }
 }

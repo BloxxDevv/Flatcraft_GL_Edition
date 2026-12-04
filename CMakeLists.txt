@@ -11,6 +11,7 @@ include(FetchContent)
 set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(BUILD_SHARED_LIBS OFF)
 
 FetchContent_Declare(
         glfw
@@ -90,3 +91,14 @@ add_custom_target(copy_assets ALL
 )
 
 add_dependencies(Flatcraft copy_assets)
+
+if(MINGW)
+    get_filename_component(MINGW_BIN "${CMAKE_CXX_COMPILER}" DIRECTORY)
+    add_custom_command(TARGET Flatcraft POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${MINGW_BIN}/libstdc++-6.dll"
+            "${MINGW_BIN}/libgcc_s_seh-1.dll"
+            "${MINGW_BIN}/libwinpthread-1.dll"
+            "$<TARGET_FILE_DIR:Flatcraft>"
+            VERBATIM)
+endif()

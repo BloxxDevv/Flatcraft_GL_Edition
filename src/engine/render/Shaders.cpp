@@ -1,5 +1,7 @@
 #include "Shaders.h"
 
+#include <filesystem>
+
 #include "glad/glad.h"
 #include "src/logger/Logger.h"
 #include "src/engine/files/FileReader.h"

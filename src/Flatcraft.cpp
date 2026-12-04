@@ -20,6 +20,8 @@
 #include "glm/gtc/type_ptr.hpp"
 #include "util/Util.h"
 
+#include <filesystem>
+
 static float WINDOW_WIDTH = 800.0F;
 static float WINDOW_HEIGHT = 600.0F;
 
@@ -118,6 +120,7 @@ static void tick()
     player->inputHandler.setKey(Keys::KEY_A, glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS);
     player->inputHandler.setKey(Keys::KEY_S, glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS);
     player->inputHandler.setKey(Keys::KEY_D, glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS);
+    player->inputHandler.setKey(Keys::KEY_SPACE, glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS);
     player->inputHandler.setKey(Keys::KEY_F, glfwGetKey(window, GLFW_KEY_F) == GLFW_PRESS, false, [](){player->toggleFreecam();});
 
     player->tick();

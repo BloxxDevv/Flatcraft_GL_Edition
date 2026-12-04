@@ -8,6 +8,7 @@ namespace Keys
     constexpr int KEY_S = 2;
     constexpr int KEY_D = 3;
     constexpr int KEY_F = 4;
+    constexpr int KEY_SPACE = 5;
 }
 
 #endif

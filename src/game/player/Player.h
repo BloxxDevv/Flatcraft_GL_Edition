@@ -17,6 +17,8 @@ private:
 
     bool isFreecam = false;
 
+    bool onGround;
+
     void updateAABB();
     void move(float xa, float ya);
 public:

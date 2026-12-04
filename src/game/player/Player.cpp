@@ -10,6 +10,9 @@
 #include "src/engine/render/Tessellator.h"
 #include "src/game/world/World.h"
 
+constexpr float SPEED = 0.02F;
+constexpr float JUMP_HEIGHT = 1.1F;
+
 Player::Player(const World* world, const float x, const float y):
 aabb(x, y, x+w, y+h),
 x(x),
@@ -53,6 +56,8 @@ void Player::move(float xa, float ya)
     x += minXDist;
     y += minYDist;
 
+    onGround = minYDist == 0;
+
     updateAABB();
 }
 
@@ -84,30 +89,40 @@ void Player::tick()
         y += yd * 0.05F;
         return;
     }
-    xd = 0;
-    yd = 0;
-
-    if (inputHandler.keys[Keys::KEY_W])
-    {
-        yd++;
-    }
-    if (inputHandler.keys[Keys::KEY_S])
-    {
-        yd--;
-    }
     if (inputHandler.keys[Keys::KEY_D])
     {
-        xd++;
+        xd+=SPEED;
     }
     if (inputHandler.keys[Keys::KEY_A])
     {
-        xd--;
+        xd-=SPEED;
+    }
+    if (inputHandler.keys[Keys::KEY_SPACE] && onGround)
+    {
+        yd=JUMP_HEIGHT;
     }
 
-    float xa = xd * 0.05F;
-    float ya = yd * 0.05F;
+    yd -= 0.01F;
+
+    const float xa = xd * 0.05F;
+    const float ya = yd * 0.05F;
 
     move(xa, ya);
+
+    xd *= 0.95F;
+    yd *= 0.98F;
+
+    if (!onGround)
+    {
+        xd *= 0.98F;
+        if (yd < 0.0F && yd > -5.0F)
+        {
+            yd *= 1.015F;
+        }else if (yd < 0.0F)
+        {
+            yd = -5.0F;
+        }
+    }
 }
 
 void Player::render() const
